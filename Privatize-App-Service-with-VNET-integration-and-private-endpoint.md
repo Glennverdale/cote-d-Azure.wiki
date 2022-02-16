@@ -141,13 +141,139 @@ Next, you'll want to deploy your app service with VNET integration and private e
 <details><summary><u>View this section</u></summary>
 <p>
 
-#### Deploy an app service
+#### Property to define app service plan
+<details><summary><u>View code</u></summary>
+<p>
 
+```json
 
-[Deploying an app service](https://docs.microsoft.com/en-us/azure/templates/microsoft.web/sites?tabs=bicep)
-
+            "properties": {
+                "serverFarmId": "[concat('/subscriptions/', subscription().subscriptionId,'/resourcegroups/', resourceGroup().name, '/providers/Microsoft.Web/serverfarms/', parameters('hostingPlanName'))]"
+            }
+        
+```
 </p></details>
 
+#### Property to define VNET integration
+<details><summary><u>View code</u></summary>
+<p>
+
+```json
+
+            "properties": {
+               "virtualNetworkSubnetId": "[resourceId(parameters('vnetResourceGroupName'),'Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), parameters('vnetIntegrationSubnetName'))]"
+            }
+        
+```
+</p></details>
+
+#### Resource to define private endpoint
+<details><summary><u>View code</u></summary>
+<p>
+
+```json
+
+{
+            "type": "Microsoft.Network/privateEndpoints",
+            "apiVersion": "2019-04-01",
+            "name": "[parameters('peName')]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', parameters('appName'))]"
+            ],
+            "properties": {
+                "subnet": {
+                    "id": "[resourceId(parameters('vnetResourceGroupName'),'Microsoft.Network/virtualNetworks/subnets', parameters('vnetname'), parameters('peSubnetName'))]"
+                },
+                "privateLinkServiceConnections": [
+                    {
+                        "name": "[parameters('privLinkServiceName')]",
+                        "properties": {
+                            "privateLinkServiceId": "[resourceId('Microsoft.Web/sites', parameters('appName'))]",
+                            "groupIds": [
+                                "sites"
+                            ]
+                        }
+                    }
+                ]
+            } 
+        }
+        
+```
+</p></details>
+
+[Deploying an app service](https://docs.microsoft.com/en-us/azure/templates/microsoft.web/sites?tabs=bicep)
+</p></details>
+
+### 3.3 App service "appSettings"
+
+`❕ Re-deploying an app service with no app settings defined in your ARM will remove all app settings from the app service (e.g. if your app settings were set via the portal or PowerShell).`
+
+Even with an **incremental** deploy, Azure only knows how to increment on a resource level, not so much on a configuration level. As a work-around, you'll simply include all app settings in json format as a parameter array. 
+
+<details><summary><u>View this section</u></summary>
+<p>
+
+#### Property to set app settings
+Below code snippit is defined in your appservice.json
+<details><summary><u>View code</u></summary>
+<p>
+
+```json
+
+"properties": {
+                "siteConfig": {
+                    "appSettings": "[parameters('appProperties')]",
+                }
+
+```
+</p></details>
+
+#### Parameter to create app settings array
+Below code snippit is defined in your appservice.json
+<details><summary><u>View code</u></summary>
+<p>
+
+```json
+
+        "appProperties": { 
+            "type": "Array",
+            "metadata": {
+                "description": "Application settings."
+            }
+        }
+
+```
+</p></details>
+
+#### Parameter example for populating the array of app settings
+Below code snippit is defined in your appservice.parameters.json
+<details><summary><u>View code</u></summary>
+<p>
+
+```json
+
+"appProperties": { 
+            "value": [
+                {
+                  "name": "AppSettings:Logging:LogLevel",
+                  "value": "Information",
+                  "slotSetting": false
+                },                
+                {
+                  "name": "WEBSITE_RUN_FROM_PACKAGE",
+                  "value": "0",
+                  "slotSetting": false
+                }
+               ]
+              }
+
+```
+</p></details>
+</p></details>
+
+
+## Footnotes
 
  1. 🔗 <small>https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration</small>
  2. 🔗 <small>https://docs.microsoft.com/en-us/azure/app-service/networking/private-endpoint</small>
