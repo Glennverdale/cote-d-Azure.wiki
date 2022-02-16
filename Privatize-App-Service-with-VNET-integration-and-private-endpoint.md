@@ -10,7 +10,7 @@ Privatization is done to increase overall security of the solution the App Servi
 While there are ways of securing the public endpoint of an App Service by means of access restriction rules; if there is no need for public (inbound) access, you are better off to close down the public endpoint entirely.
 
 ## II. Azure services and features involved
-
+Azure has a several services and fetaures to privatize App Service traffic
 
 
 
