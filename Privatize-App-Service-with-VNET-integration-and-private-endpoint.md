@@ -32,6 +32,7 @@ Below diagram indicates the traffic flow direction VNET integration supports (bl
 
 #### What requirements does regional VNET integration have?
 There are some requirements when implementing regional VNET integration;
+- [x] App service plan of tier Standard or higher
 - [x] App service and virtual network need to reside in the **same Azure region**.
 - [x] A **dedicated integration subnet** is needed within the virtual network with **minimum CIDR of /27** 
     - Use larger ranges when doing multiple integrations on the same subnet.
@@ -57,6 +58,43 @@ Below diagram indicates the traffic flow direction private endpoints supports (g
 
 ![image](https://user-images.githubusercontent.com/99643485/154302044-cb9d79c1-84dc-434a-b25e-951e8374ee8e.png)
 
+#### What requirements does a private endpoint have?
+There are some requirements when implementing private endpoints;
+- [x] App service plan of tier Premium or higher
+    - An App service environment is private by default, this doesn't need private endpoints, App service plans do.
+- [x] Ready the DNS infrastructure to resolve the correct privatelink forward lookup zone.
+    - For app services this is **privatelink.azurewebsites.net** and **scm.privatelink.azurewebsites.net**
+- [x] Private endpoint NIC needs a dynamic IP address
+    - The private endpoint is deployed to a subnet, the first available IP in teh subnet range will be taken
+    - When deploying via ARM, if you designed the IPs to be used in a certain order, deploy the resources in the same order (you might even want to use the DependsOn property in ARM.
+- [x] Network has routes and access control that allows the correct clients or resources to reach the private endpoint IP.
+
+#### Private endponts and DNS
+As said earlier, private endpoints heavily rely on (Azure) DNS. The moment you enable a private endpoint on a supporting Azure service, Azure DNS will do some changes in the background. Lets take the example of private endpoints for App Services;
+
+1. A default app service is available on **myAwsomeApp.azurewebsites.net**
+2. Azure hosts the authoritive DNS servers for the public zone **azurewebsites.net**, it holds an A-record for your app service;
+
+| Record name | Type | Zone | address |
+|-------------|------|------|------------|
+| myAwsomeApp | A | azurewebsites.net | 80.5.9.8 |
+
+3. When a private endpoint is created Azure DNS changes the A-record to a CNAME-record that will point to a new zone privatelink.azurewebsites.net;
+
+| Record name | Type | Zone | address |
+|-------------|------|------|------------|
+| myAwsomeApp | CNAME | azurewebsites.net | privatelink.azurewebsites.net |
+
+| Record name | Type | Zone | address |
+|-------------|------|------|---|
+| myAwsomeApp | A | privatelink.azurewebsites.net | 80.5.9.8              |
+
+
+
+
+
+
+blabla
 
 
 
