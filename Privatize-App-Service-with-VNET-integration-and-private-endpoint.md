@@ -6,8 +6,8 @@ This page will outline the services and features Azure offers for making an app 
 
 ## Resources
 
-🔗 <small>[App service with VNET integration and private endpoint](https://github.com/Glennverdale/cote-d Azure/blob/55954f34a61d161e1a1f8984700bcf17ac8257c8/templates/app%20services/appserviceVNETIntegratedPE.json)</small>
-🔗 <small>[App service plan](https://github.com/Glennverdale/cote-d Azure/blob/55954f34a61d161e1a1f8984700bcf17ac8257c8/templates/app%20services/appserviceplan.json)</small>
+🔗[App service with VNET integration and private endpoint](https://github.com/Glennverdale/cote-d Azure/blob/55954f34a61d161e1a1f8984700bcf17ac8257c8/templates/app%20services/appserviceVNETIntegratedPE.json)
+🔗[App service plan](https://github.com/Glennverdale/cote-d Azure/blob/55954f34a61d161e1a1f8984700bcf17ac8257c8/templates/app%20services/appserviceplan.json)
 
 
 ## 1. Why privatization?
