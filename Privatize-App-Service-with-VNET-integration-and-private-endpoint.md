@@ -13,12 +13,9 @@ While there are ways of securing the public endpoint of an App Service by means 
 Azure has a several services and features to privatize App Service network traffic. We will focus on teh VNET integration feature and private link services (using private endpoints).
 
 ### 2.1. VNET Integration
-> The App Service VNET integration feature enables your apps to access resources in or through a virtual network. **Virtual network integration doesn't enable your apps to be accessed privately.**
+> The App Service VNET integration feature enables your apps to access resources in or through a virtual network. **Virtual network integration doesn't enable your apps to be accessed privately.** [^1]
 
-source[^1].
-
-[^1]: 
-As the above quote states
+[^1]: test.
 
 
 
