@@ -126,8 +126,16 @@ As said earlier, private endpoints heavily rely on (Azure) DNS. The moment you e
 `❕ The DNS lookup will return a public IP address and you will not be routed to your private endpoint. You will not be routed privately but publicly (this might be unintentionally or not knowingly)!`
 
 `❕ When you are routed publicly and your app service public endpoint is disabled, you will get a 404 error. This can be an indicator of the DNS issue. It also brings forward the best practice of dosabling the app service public endpoint when configuring it with a private endpoint.`
-<p></details>
 
+#### DNS zones to create when deploying private endpoint for app services
+Below forward lookup zones need to be created (to catch teh CNAME lookup) when deploying a private endpoint on an app service;
+
+| zone | purpose | 
+|------|:--------|
+| privatelink.azurewebsites.net | Access your app service privately |
+| scm.privatelink.azurewebsites.net | Access the Kudu console privately as it will be closed-off |
+
+<p></details>
 
 ## 3. ARM deployment of an app service
 This section will outline how to deploy an app service via ARM.
